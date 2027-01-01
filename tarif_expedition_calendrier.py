@@ -90,6 +90,8 @@ st.table(df)
 
 # --- Fonction de calcul ---
 def calculer_frais(qte):
+    if type(qte) is not int or not 1 <= qte <= 100:
+        raise ValueError("La quantité doit être comprise entre 1 et 100.")
     if qte in tarifs_postaux:
         poids = tarifs_postaux[qte]["poids"]
         frais_poste = tarifs_postaux[qte]["poste"]
@@ -106,7 +108,7 @@ def calculer_frais(qte):
 
 # --- Interface utilisateur ---
 st.markdown("---")
-qte = st.number_input("Nombre de calendriers :", min_value=1, step=1)
+qte = st.number_input("Nombre de calendriers :", min_value=1, max_value=100, step=1)
 
 poids, frais_poste, frais_manut, total, estimer = calculer_frais(qte)
 
@@ -133,4 +135,5 @@ st.markdown('</div>', unsafe_allow_html=True)
 
 # --- Pied de page ---
 st.caption("Created by Abdel_Consultant BI © 2025")
+
 
